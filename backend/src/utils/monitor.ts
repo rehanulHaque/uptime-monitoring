@@ -53,7 +53,7 @@ export async function checkWebsite(data: {name: string, url: string, id: string,
         websiteId: data.id,
         message: "Website is down",
         userId: data.userId,
-        sendAt: Date.now(),
+        sentAt: Date.now(),
         type: "EMAIl"
       }
     })

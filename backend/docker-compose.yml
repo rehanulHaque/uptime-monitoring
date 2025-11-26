@@ -1,0 +1,33 @@
+services:
+  valkey:
+    image: valkey/valkey:latest
+    container_name: valkey
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey-data:/data
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+
+  server:
+    build: .
+    container_name: monitor-server
+    depends_on:
+      - valkey
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    restart: always
+
+  worker:
+    build: .
+    container_name: monitor-worker
+    depends_on:
+      - valkey
+    env_file:
+      - .env
+    restart: always
+    command: ["node", "dist/queue/worker.js"]
+
+volumes:
+  valkey-data:

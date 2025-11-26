@@ -5,11 +5,12 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "tsc --watch",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:worker\"",
+    "dev:server": "ts-node src/index.ts",
+    "dev:worker": "ts-node src/queue/worker.ts",
+    "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "concurrently \"npm run server\" \"npm run worker\"",
-    "server": "nodemon dist/index.js",
-    "worker": "nodemon dist/queue/worker.js",
+    "start:worker": "node dist/queue/worker.js",
     "postinstall": "pnpm exec prisma generate"
   },
   "keywords": [],
@@ -21,7 +22,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.5",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/nodemailer": "^7.0.3",
+    "@types/nodemailer": "^7.0.4",
     "axios": "^1.13.2",
     "bcryptjs": "^3.0.3",
     "bullmq": "^5.63.0",
@@ -30,10 +31,9 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
-    "node-cron": "^4.2.1",
     "nodemailer": "^7.0.10",
-    "nodemon": "^3.1.11",
     "prisma": "^6.19.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   }
 }

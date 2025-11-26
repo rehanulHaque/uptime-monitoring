@@ -34,8 +34,8 @@ const worker = new Worker(
   {
     concurrency: 100,
     connection: {
-      host: "localhost",
-      port: 6379
+      host: process.env.VALKEY_HOST || "valkey",
+      port: Number(process.env.VALKEY_PORT) || 6379
     }
   }
 );

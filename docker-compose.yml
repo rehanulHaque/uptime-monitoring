@@ -4,16 +4,16 @@ services:
     ports:
       - "6379:6379"
 
-  postgres:
-    image: postgres:latest
-    environment:
-      POSTGRES_USER: rehan
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: website-maintanence
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
+  # postgres:
+  #   image: postgres:latest
+  #   environment:
+  #     POSTGRES_USER: rehan
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: website-maintanence
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
 
-volumes:          # ✅ This must be at the root level (same as services)
-  pgdata:
+# volumes:          # ✅ This must be at the root level (same as services)
+#   pgdata:
