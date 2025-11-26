@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id           String        @id @default(cuid())
+  email        String     @unique
+  name         String?
+  password     String
+  createdAt    DateTime   @default(now())
+
+  websites     Website[]
+  alerts       Alert[]
+}
+
+model Website {
+  id            String        @id @default(cuid())
+  url           String      @unique
+  name          String?
+  createdAt     DateTime    @default(now())
+  lastChecked   DateTime?
+  status        Status      @default(UP)
+  responseTime  Int?        // milliseconds
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  logs          StatusLog[]
+  alerts        Alert[]
+}
+
+model StatusLog {
+  id           String        @id @default(cuid())
+  websiteId    String
+  status       Status
+  checkedAt    DateTime  @default(now())
+  responseTime Int?
+
+  website      Website   @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+}
+
+model Alert {
+  id           String        @id @default(cuid())
+  websiteId    String
+  userId       String
+  message      String
+  sentAt       DateTime  @default(now())
+  type         AlertType
+
+  website      Website   @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum Status {
+  UP
+  DOWN
+  UNKNOWN
+}
+
+enum AlertType {
+  EMAIL
+  SMS
+}
